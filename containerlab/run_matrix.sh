@@ -46,7 +46,7 @@ for rep in $(seq 1 "$REPS"); do            # rep outer → each sweep is a compl
       # (reboot / Ctrl-C / VM off) and resumed by re-running the same command — it picks up
       # where it left off instead of redoing finished runs.
       done_rd=$(ls -dt results/${GAME}_${t}_${s}_r${rep}_* 2>/dev/null | head -1)
-      if [ -n "$done_rd" ] && [ -s "$done_rd/dataset/video_frames.csv" ]; then
+      if [ -n "$done_rd" ] && { [ -s "$done_rd/dataset/video_frames.csv" ] || [ -s "$done_rd/dataset/video_frames.csv.gz" ]; }; then
         ok=$((ok+1)); echo "=== [$n/$total] $t $s rep$rep | SKIP (done: $(basename "$done_rd")) ===" | tee -a "$LOG"
         continue
       fi
